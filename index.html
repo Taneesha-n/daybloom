@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="manifest" href="./manifest.json">   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daybloom</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #faf5ff;
+            color: #493b55;
+            padding: 25px;
+        }
+
+        header {
+            background: white;
+            padding: 22px;P
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #9472b5;
+            font-size: 30px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #887991;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #eadcff, #ffe4ef);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 10px;
+        }
+
+        .dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+@media (max-width: 800px) {
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+        .card {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px #e8dced;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px #d9c5e8;
+}
+
+        .card h3 {
+    color: #9270b3;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+        .card p {
+    color: #817687;
+    line-height: 1.5;
+    font-size: 14px;
+    margin: 0;
+}
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #9472b5;
+            font-size: 13px;
+        }.profile {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.profile input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #e5d8ef;
+    border-radius: 10px;
+}
+
+.profile button {
+    background: #9472b5;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.attendance {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #e8dced;
+}
+
+.attendance h2 {
+    color: #9270b3;
+    margin-bottom: 12px;
+}
+
+.attendance p {
+    margin-bottom: 15px;
+    color: #817687;
+}
+
+.attendance input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #e5d8ef;
+    border-radius: 10px;
+}
+
+.attendance button {
+    background: #9472b5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.study-planner {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #e8dced;
+}
+
+.study-planner h2 {
+    color: #9270b3;
+    margin-bottom: 12px;
+}
+
+.study-planner p {
+    margin-bottom: 15px;
+    color: #817687;
+}
+
+.study-planner input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #e5d8ef;
+    border-radius: 10px;
+}
+
+.study-planner button {
+    background: #9472b5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.my-subjects {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #e8dced;
+}
+
+.my-subjects h2 {
+    color: #9270b3;
+    margin-bottom: 12px;
+}
+
+.my-subjects p {
+    margin-bottom: 15px;
+    color: #817687;
+}
+
+.my-subjects input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #e5d8ef;
+    border-radius: 10px;
+}
+
+.my-subjects button {
+    background: #9472b5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.daily-journal {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #e8dced;
+}
+
+.daily-journal h2 {
+    color: #9270b3;
+    margin-bottom: 12px;
+}
+
+.daily-journal p {
+    margin-bottom: 15px;
+    color: #817687;
+}
+
+.daily-journal input,
+.daily-journal textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #e5d8ef;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+}
+
+.daily-journal textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.daily-journal button {
+    background: #9472b5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.exam-tracker {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #e8dced;
+}
+
+.exam-tracker h2 {
+    color: #9270b3;
+    margin-bottom: 12px;
+}
+
+.exam-tracker p {
+    margin-bottom: 15px;
+    color: #817687;
+}
+
+.exam-tracker input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #e5d8ef;
+    border-radius: 10px;
+}
+
+.exam-tracker button {
+    background: #9472b5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.my-growth {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #e8dced;
+}
+
+.my-growth h2 {
+    color: #9270b3;
+    margin-bottom: 12px;
+}
+
+.my-growth p {
+    margin-bottom: 15px;
+    color: #817687;
+}
+
+.my-growth input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #e5d8ef;
+    border-radius: 10px;
+}
+
+.my-growth button {
+    background: #9472b5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🌷 Daybloom</h1>
+        <p>Plan your days. Track your growth. Bloom at your pace.</p>
+    </header>
+<section class="profile">
+    <h2>👩‍🎓 Student Profile</h2>
+    <input type="text" placeholder="Enter your name">
+    <input type="text" placeholder="Enter your college name">
+    <input type="text" placeholder="Enter your course">
+    <input type="text" placeholder="Enter your semester">
+    <input type="text" placeholder="Enter academic year">
+    <button>Save Profile</button>
+</section>
+   
+    <section class="welcome">
+        <h2>Welcome to Daybloom! 💜</h2>
+        <p>Your student journey, organised in one place.</p>
+    </section>
+<section class="timetable">
+    <h2>🗓️ My Timetable</h2>
+    <p>Organise your daily class schedule.</p>
+
+    <input type="text" id="classSubject" placeholder="Enter subject name">
+    <input type="text" id="classTime" placeholder="Enter class time">
+    <select id="classDay">
+        <option value="">Select day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+    </select>
+
+    <button id="addClass">Add to Timetable</button>
+    <div id="timetableList"></div>
+</section>
+    <section class="my-growth">
+    <h2>🌱 My Growth</h2>
+    <p>Celebrate your progress, one step at a time.</p>
+
+    <input type="text" id="goalInput" placeholder="Enter your personal goal">
+
+    <button id="addGoal">Add Goal</button>
+
+    <div id="goalList"></div>
+</section>
+    <section class="exam-tracker">
+    <h2>📝 Exam Tracker</h2>
+    <p>Keep track of your upcoming examinations.</p>
+
+    <input type="text" id="examName" placeholder="Enter exam name">
+
+    <input type="text" id="examSubject" placeholder="Enter subject">
+
+    <input type="date" id="examDate">
+
+    <button id="addExam">Add Exam</button>
+
+    <div id="examList"></div>
+</section>
+    <section class="daily-journal">
+    <h2>📝 Daily Journal</h2>
+    <p>Write about your day and save your memories.</p>
+
+    <input type="date" id="journalDate">
+
+    <textarea id="journalInput" placeholder="How was your day? Write here..."></textarea>
+
+    <button id="saveJournal">Save Entry</button>
+
+    <div id="journalList"></div>
+</section>
+    <section class="my-subjects">
+    <h2>📚 My Subjects</h2>
+    <p>Organise your subjects in one place.</p>
+
+    <input type="text" id="mySubjectInput" placeholder="Enter subject name">
+
+    <button id="addMySubject">Add Subject</button>
+
+    <div id="mySubjectList"></div>
+</section>
+    <section class="attendance">
+    <h2>📊 Attendance Tracker</h2>
+    <p>Track your attendance subject by subject.</p>
+
+    <input type="text" id="subjectName"
+        placeholder="Enter subject name">
+
+    <button id="addSubject">Add Subject</button>
+
+    <div id="attendanceList"></div>
+</section>
+    <button id="homeButton" onclick="showHome()">🏠 Home</button>
+    
+<section class="dashboard">  
+    <div class="card" onclick="showFeature('.profile')">  
+        <h3>🪪 Student Profile</h3>  
+        <p>Manage your personal and academic details.</p>  
+    </div>  <div class="card" onclick="showFeature('.timetable')">  
+    <h3>📅 My Timetable</h3>  
+    <p>Organise your daily class schedule.</p>  
+</div>  
+
+<div class="card" onclick="showFeature('.my-subjects')">  
+    <h3>📚 My Subjects</h3>  
+    <p>Organise your subjects and timetable.</p>  
+</div>  
+
+<div class="card" onclick="showFeature('.attendance')">  
+    <h3>📊 Attendance</h3>  
+    <p>Track your daily attendance and percentage.</p>  
+</div>  
+
+<div class="card" onclick="showFeature('.study-planner')">  
+    <h3>📖 Study Planner</h3>  
+    <p>Plan your study sessions and daily goals.</p>  
+</div>  
+
+<div class="card" onclick="showFeature('.daily-journal')">  
+    <h3>📓 Daily Journal</h3>  
+    <p>Record your activities and daily progress.</p>  
+</div>  
+
+<div class="card" onclick="showFeature('.exam-tracker')">  
+    <h3>🎯 Exam Tracker</h3>  
+    <p>Keep track of internal and semester exams.</p>  
+</div>  
+
+<div class="card" onclick="showFeature('.my-growth')">  
+    <h3>🌱 My Growth</h3>  
+    <p>Celebrate your progress and achievements.</p>  
+</div>
+</section>
+<section class="study-planner">
+    <h2>📚 Study Planner</h2>
+    <p>Plan your study tasks and track your progress.</p>
+
+    <input type="text" id="taskInput" placeholder="Enter your study task">
+
+    <button id="addTask">Add Task</button>
+
+    <div id="taskList"></div>
+</section>
+
+    <footer>
+        Founded & Created by Taneesha N. — ECE Engineering Student
+        <p>Grow at your own pace. 🌸</p>
+    </footer>
+<script>
+const profileInputs = document.querySelectorAll(".profile input");
+const saveButton = document.querySelector(".profile button");
+
+// Load previously saved details
+const savedProfile = JSON.parse(
+    localStorage.getItem("daybloomProfile") || "null"
+);
+
+if (savedProfile) {
+    profileInputs.forEach((input, index) => {
+        input.value = savedProfile[index] || "";
+    });
+}
+
+// Save profile details
+saveButton.addEventListener("click", function() {
+    const details = Array.from(profileInputs).map(
+        input => input.value
+    );
+
+    localStorage.setItem(
+        "daybloomProfile",
+        JSON.stringify(details)
+    );
+
+    alert("Your profile has been saved successfully! 🌷");
+});
+// Attendance Tracker
+
+let subjects = JSON.parse(
+    localStorage.getItem("daybloomSubjects") || "[]"
+);
+
+const subjectInput = document.getElementById("subjectName");
+const addSubjectButton = document.getElementById("addSubject");
+const attendanceList = document.getElementById("attendanceList");
+
+function saveSubjects() {
+    localStorage.setItem(
+        "daybloomSubjects",
+        JSON.stringify(subjects)
+    );
+}
+
+function displaySubjects() {
+    attendanceList.innerHTML = "";
+
+    subjects.forEach((subject, index) => {
+        const card = document.createElement("div");
+        card.style.padding = "15px";
+        card.style.margin = "12px 0";
+        card.style.background = "#faf5ff";
+        card.style.borderRadius = "12px";
+
+        const heading = document.createElement("h3");
+        heading.textContent = subject.name;
+
+        const count = document.createElement("p");
+        count.textContent =
+            "Present: " + subject.present +
+            " | Absent: " + subject.absent +
+            " | Attendance: " +
+            (subject.present + subject.absent === 0
+                ? 0
+                : Math.round(
+                    subject.present /
+                    (subject.present + subject.absent) * 100
+                )) + "%";
+
+        const presentButton = document.createElement("button");
+        presentButton.textContent = "Present";
+
+        presentButton.onclick = function() {
+            subjects[index].present++;
+            saveSubjects();
+            displaySubjects();
+        };
+
+        const absentButton = document.createElement("button");
+        absentButton.textContent = "Absent";
+        absentButton.style.marginLeft = "8px";
+
+        absentButton.onclick = function() {
+            subjects[index].absent++;
+            saveSubjects();
+            displaySubjects();
+        };
+
+        card.appendChild(heading);
+        card.appendChild(count);
+        card.appendChild(presentButton);
+        card.appendChild(absentButton);
+
+        attendanceList.appendChild(card);
+    });
+}
+
+addSubjectButton.addEventListener("click", function() {
+    const name = subjectInput.value.trim();
+
+    if (name === "") {
+        alert("Please enter a subject name!");
+        return;
+    }
+
+    subjects.push({
+        name: name,
+        present: 0,
+        absent: 0
+    });
+
+    saveSubjects();
+    subjectInput.value = "";
+    displaySubjects();
+});
+
+displaySubjects();
+// Study Planner
+
+let studyTasks = JSON.parse(
+    localStorage.getItem("daybloomTasks") || "[]"
+);
+
+const taskInput = document.getElementById("taskInput");
+const addTaskButton = document.getElementById("addTask");
+const taskList = document.getElementById("taskList");
+
+function saveTasks() {
+    localStorage.setItem(
+        "daybloomTasks",
+        JSON.stringify(studyTasks)
+    );
+}
+
+function displayTasks() {
+    taskList.innerHTML = "";
+
+    studyTasks.forEach((task, index) => {
+        const card = document.createElement("div");
+
+        card.style.padding = "15px";
+        card.style.margin = "12px 0";
+        card.style.background = "#faf5ff";
+        card.style.borderRadius = "12px";
+
+        const taskName = document.createElement("span");
+        taskName.textContent = task.name;
+
+        if (task.completed) {
+            taskName.style.textDecoration = "line-through";
+        }
+
+        const completeButton = document.createElement("button");
+        completeButton.textContent = task.completed
+            ? "Completed"
+            : "Mark Done";
+
+        completeButton.style.marginLeft = "10px";
+
+        completeButton.onclick = function() {
+            studyTasks[index].completed =
+                !studyTasks[index].completed;
+
+            saveTasks();
+            displayTasks();
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.style.marginLeft = "8px";
+
+        deleteButton.onclick = function() {
+            studyTasks.splice(index, 1);
+            saveTasks();
+            displayTasks();
+        };
+
+        card.appendChild(taskName);
+        card.appendChild(completeButton);
+        card.appendChild(deleteButton);
+
+        taskList.appendChild(card);
+    });
+}
+
+addTaskButton.addEventListener("click", function() {
+    const name = taskInput.value.trim();
+
+    if (name === "") {
+        alert("Please enter a study task!");
+        return;
+    }
+
+    studyTasks.push({
+        name: name,
+        completed: false
+    });
+
+    saveTasks();
+    taskInput.value = "";
+    displayTasks();
+});
+
+displayTasks();
+// My Subjects
+
+let mySubjects = JSON.parse(
+    localStorage.getItem("daybloomMySubjects") || "[]"
+);
+
+const mySubjectInput = document.getElementById("mySubjectInput");
+const addMySubjectButton = document.getElementById("addMySubject");
+const mySubjectList = document.getElementById("mySubjectList");
+
+function saveMySubjects() {
+    localStorage.setItem(
+        "daybloomMySubjects",
+        JSON.stringify(mySubjects)
+    );
+}
+
+function displayMySubjects() {
+    mySubjectList.innerHTML = "";
+
+    mySubjects.forEach((subject, index) => {
+        const card = document.createElement("div");
+
+        card.style.padding = "15px";
+        card.style.margin = "12px 0";
+        card.style.background = "#faf5ff";
+        card.style.borderRadius = "12px";
+
+        const subjectName = document.createElement("span");
+        subjectName.textContent = subject;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.style.marginLeft = "12px";
+
+        deleteButton.onclick = function() {
+            mySubjects.splice(index, 1);
+            saveMySubjects();
+            displayMySubjects();
+        };
+
+        card.appendChild(subjectName);
+        card.appendChild(deleteButton);
+        mySubjectList.appendChild(card);
+    });
+}
+
+addMySubjectButton.addEventListener("click", function() {
+    const name = mySubjectInput.value.trim();
+
+    if (name === "") {
+        alert("Please enter a subject name!");
+        return;
+    }
+
+    mySubjects.push(name);
+
+    saveMySubjects();
+    mySubjectInput.value = "";
+    displayMySubjects();
+});
+
+displayMySubjects();
+// Daily Journal
+
+let journalEntries = JSON.parse(
+    localStorage.getItem("daybloomJournal") || "[]"
+);
+
+const journalDate = document.getElementById("journalDate");
+const journalInput = document.getElementById("journalInput");
+const saveJournalButton = document.getElementById("saveJournal");
+const journalList = document.getElementById("journalList");
+
+function saveJournalEntries() {
+    localStorage.setItem(
+        "daybloomJournal",
+        JSON.stringify(journalEntries)
+    );
+}
+
+function displayJournalEntries() {
+    journalList.innerHTML = "";
+
+    journalEntries.forEach((entry, index) => {
+        const card = document.createElement("div");
+
+        card.style.padding = "15px";
+        card.style.margin = "12px 0";
+        card.style.background = "#faf5ff";
+        card.style.borderRadius = "12px";
+
+        const date = document.createElement("h4");
+        date.textContent = entry.date;
+
+        const content = document.createElement("p");
+        content.textContent = entry.text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+            journalEntries.splice(index, 1);
+            saveJournalEntries();
+            displayJournalEntries();
+        };
+
+        card.appendChild(date);
+        card.appendChild(content);
+        card.appendChild(deleteButton);
+
+        journalList.appendChild(card);
+    });
+}
+
+saveJournalButton.addEventListener("click", function() {
+    const date = journalDate.value;
+    const text = journalInput.value.trim();
+
+    if (date === "" || text === "") {
+        alert("Please enter a date and journal entry!");
+        return;
+    }
+
+    journalEntries.push({
+        date: date,
+        text: text
+    });
+
+    saveJournalEntries();
+
+    journalInput.value = "";
+    displayJournalEntries();
+});
+
+displayJournalEntries();
+// Exam Tracker
+
+let exams = JSON.parse(
+    localStorage.getItem("daybloomExams") || "[]"
+);
+
+const examName = document.getElementById("examName");
+const examSubject = document.getElementById("examSubject");
+const examDate = document.getElementById("examDate");
+const addExamButton = document.getElementById("addExam");
+const examList = document.getElementById("examList");
+
+function saveExams() {
+    localStorage.setItem(
+        "daybloomExams",
+        JSON.stringify(exams)
+    );
+}
+
+function displayExams() {
+    examList.innerHTML = "";
+
+    exams.forEach((exam, index) => {
+        const card = document.createElement("div");
+
+        card.style.padding = "15px";
+        card.style.margin = "12px 0";
+        card.style.background = "#faf5ff";
+        card.style.borderRadius = "12px";
+
+        const name = document.createElement("h4");
+        name.textContent = exam.name;
+
+        const subject = document.createElement("p");
+        subject.textContent = "Subject: " + exam.subject;
+
+        const date = document.createElement("p");
+        date.textContent = "Date: " + exam.date;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+            exams.splice(index, 1);
+            saveExams();
+            displayExams();
+        };
+
+        card.appendChild(name);
+        card.appendChild(subject);
+        card.appendChild(date);
+        card.appendChild(deleteButton);
+
+        examList.appendChild(card);
+    });
+}
+
+addExamButton.addEventListener("click", function() {
+    const name = examName.value.trim();
+    const subject = examSubject.value.trim();
+    const date = examDate.value;
+
+    if (name === "" || subject === "" || date === "") {
+        alert("Please fill in all exam details!");
+        return;
+    }
+
+    exams.push({
+        name: name,
+        subject: subject,
+        date: date
+    });
+
+    saveExams();
+
+    examName.value = "";
+    examSubject.value = "";
+    examDate.value = "";
+
+    displayExams();
+});
+
+displayExams();
+// My Growth
+
+let myGoals = JSON.parse(
+    localStorage.getItem("daybloomGoals") || "[]"
+);
+
+const goalInput = document.getElementById("goalInput");
+const addGoalButton = document.getElementById("addGoal");
+const goalList = document.getElementById("goalList");
+
+function saveGoals() {
+    localStorage.setItem(
+        "daybloomGoals",
+        JSON.stringify(myGoals)
+    );
+}
+
+function displayGoals() {
+    goalList.innerHTML = "";
+
+    myGoals.forEach((goal, index) => {
+        const card = document.createElement("div");
+
+        card.style.padding = "15px";
+        card.style.margin = "12px 0";
+        card.style.background = "#faf5ff";
+        card.style.borderRadius = "12px";
+
+        const goalName = document.createElement("span");
+        goalName.textContent = goal.name;
+
+        if (goal.completed) {
+            goalName.style.textDecoration = "line-through";
+        }
+
+        const completeButton = document.createElement("button");
+        completeButton.textContent = goal.completed
+            ? "Completed"
+            : "Mark Achieved";
+
+        completeButton.style.marginLeft = "10px";
+
+        completeButton.onclick = function() {
+            myGoals[index].completed =
+                !myGoals[index].completed;
+
+            saveGoals();
+            displayGoals();
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.style.marginLeft = "8px";
+
+        deleteButton.onclick = function() {
+            myGoals.splice(index, 1);
+            saveGoals();
+            displayGoals();
+        };
+
+        card.appendChild(goalName);
+        card.appendChild(completeButton);
+        card.appendChild(deleteButton);
+
+        goalList.appendChild(card);
+    });
+}
+
+addGoalButton.addEventListener("click", function() {
+    const name = goalInput.value.trim();
+
+    if (name === "") {
+        alert("Please enter a personal goal!");
+        return;
+    }
+
+    myGoals.push({
+        name: name,
+        completed: false
+    });
+
+    saveGoals();
+    goalInput.value = "";
+    displayGoals();
+});
+
+displayGoals();
+const featureSections = [
+    ".profile",
+    ".timetable",
+    ".my-growth",
+    ".exam-tracker",
+    ".daily-journal",
+    ".my-subjects",
+    ".attendance",
+    ".study-planner"
+];
+
+function showHome() {
+    featureSections.forEach(selector => {
+        const section = document.querySelector(selector);
+        if (section) section.style.display = "none";
+    });
+
+    document.querySelector(".dashboard").style.display = "grid";
+    document.getElementById("homeButton").style.display = "none";
+}
+
+function showFeature(selector) {
+    featureSections.forEach(item => {
+        const section = document.querySelector(item);
+        if (section) section.style.display = "none";
+    });
+
+    document.querySelector(".dashboard").style.display = "none";
+
+    const selectedSection = document.querySelector(selector);
+    if (selectedSection) selectedSection.style.display = "block";
+
+    document.getElementById("homeButton").style.display = "block";
+}
+showHome();
+let timetable = JSON.parse(
+    localStorage.getItem("daybloomTimetable") || "[]"
+);
+
+document.getElementById("addClass").addEventListener("click", function() {
+    const subject = document.getElementById("classSubject").value.trim();
+    const time = document.getElementById("classTime").value.trim();
+    const day = document.getElementById("classDay").value;
+
+    if (subject === "" || time === "" || day === "") {
+        alert("Please fill in all timetable details!");
+        return;
+    }
+
+    timetable.push({
+        subject: subject,
+        time: time,
+        day: day
+    });
+
+    localStorage.setItem("daybloomTimetable", JSON.stringify(timetable));
+
+    displayTimetable();
+
+    document.getElementById("classSubject").value = "";
+    document.getElementById("classTime").value = "";
+    document.getElementById("classDay").value = "";
+});
+
+function displayTimetable() {
+    const list = document.getElementById("timetableList");
+    list.innerHTML = "";
+
+    const days = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+    ];
+
+    days.forEach(day => {
+        const dayClasses = timetable
+            .map((item, index) => ({ ...item, index }))
+            .filter(item => item.day === day);
+
+        if (dayClasses.length > 0) {
+            const heading = document.createElement("h3");
+            heading.textContent = "📅 " + day;
+            list.appendChild(heading);
+
+            dayClasses.forEach(item => {
+                const entry = document.createElement("div");
+                entry.innerHTML = `
+                    <p><strong>${item.subject}</strong> — ${item.time}</p>
+                    <button onclick="deleteClass(${item.index})">Delete</button>
+                `;
+                list.appendChild(entry);
+            });
+        }
+    });
+}
+function deleteClass(index) {
+    timetable.splice(index, 1);
+    localStorage.setItem("daybloomTimetable", JSON.stringify(timetable));
+    displayTimetable();
+}
+
+displayTimetable();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("Daybloom is ready!"))
+            .catch(error => console.log("Service Worker error:", error));
+    });
+}
+</script>
+</body>
+</html>
